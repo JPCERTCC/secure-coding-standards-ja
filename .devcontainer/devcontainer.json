@@ -1,0 +1,7 @@
+{
+  "name": "secure-coding-standards-ja",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
+  "forwardPorts": [
+    3000
+  ]
+}

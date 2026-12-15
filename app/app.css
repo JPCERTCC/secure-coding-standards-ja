@@ -1,0 +1,17 @@
+/* Docusが自動で読み込むため、`nuxt.config.ts`への登録は不要。 */
+
+/*
+ * 和文と欧文・数字の間に0.125icの間隔をおく。
+ * 仕様上の初期値は`normal`だが、各ブラウザは`no-autospace`で実装しているため明示する。
+ */
+:root {
+  text-autospace: normal;
+}
+
+/* 等幅の桁揃えを保つため、コード内では無効化する。 */
+pre,
+code,
+kbd,
+samp {
+  text-autospace: no-autospace;
+}

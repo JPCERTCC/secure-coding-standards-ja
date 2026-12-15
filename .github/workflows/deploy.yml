@@ -1,0 +1,82 @@
+# mainブランチへのpushでSSGを実行し、GitHub Pagesに公開する。
+#
+# 前提となるGitHub側の設定：
+#   - Settings → Pages → Build and deploymentのSourceを「GitHub Actions」にする。
+#   - github-pages環境のデプロイ対象ブランチにmainが指定されていることを確認する。
+#   - Settings → Secrets and variables → Actions → Variables → Repository Variables
+#     - FAVICON_URLを設定する。
+#     - 検索エンジンに登録するなら、SITE_INDEXABLEをtrueにする。
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+# デプロイが重なったときは、進行中のものを止めずに後続を待たせる。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 以後のステップで不要なので、依存パッケージなどに読まれないよう、gitの認証情報を残さない。
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - run: npm ci
+
+      # 未設定でもビルドは通り、全ページのfaviconが404になるため、実行結果に警告を出す。
+      - if: vars.FAVICON_URL == ''
+        run: echo "::warning::リポジトリ変数FAVICON_URLが未設定のため、faviconが404になる。"
+
+      # 公開用のリポジトリで設定し忘れると、検索エンジンに登録されないため、実行結果に警告を出す。
+      - if: vars.SITE_INDEXABLE != 'true'
+        run: echo "::warning::リポジトリ変数SITE_INDEXABLEがtrueでないため、検索エンジンに登録されない。"
+
+      - run: npm run generate
+        env:
+          # GitHub PagesのProject Siteはサブパスで配信されるため、リポジトリ名を設定する。
+          # /<repository-name>/
+          NUXT_APP_BASE_URL: ${{ steps.pages.outputs.base_path }}/
+          # og:image、JSON-LD、sitemap.xmlでサブパスが二重にならないよう、オリジンだけを渡す。
+          # https://<user-name>.github.io
+          NUXT_SITE_URL: ${{ steps.pages.outputs.origin }}
+          # フォークが意図せず検索結果に出ないよう、リポジトリ変数が未設定ならfalseにする。
+          NUXT_SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE == 'true' }}
+          # フォークに引き継がれないよう、リポジトリ変数で指定する。
+          FAVICON_URL: ${{ vars.FAVICON_URL }}
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: .output/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
