@@ -30,8 +30,8 @@ YAMLフロントマターの日付は、`"2026-07-18"`のように文字列と�
 [`README.md`](../../README.md#開発環境)の手順で英語版リポジトリを`.reference/secure-coding-standards/`にクローンしておくと、`source.commit.hash`以降の英語版の変更を手元で確認できる。英語版のファイルのパスは、ディレクトリ名の番号などが日本語版と異なることがある。
 
 ```bash
-# 英語版を最新にする
-git -C .reference/secure-coding-standards pull
+# 英語版を最新にし、関連リポジトリのバージョンも合わせる
+npm run reference
 
 # 翻訳元のコミット以降の変更履歴と差分
 git -C .reference/secure-coding-standards log --oneline <hash>..HEAD -- <英語版のファイル>

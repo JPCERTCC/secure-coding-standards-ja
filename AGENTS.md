@@ -20,8 +20,7 @@
     - [`docus.md`](docs/development/docus.md)：Docusの実装の上書きと表示の方針。
     - [`build.md`](docs/development/build.md)：ビルドと静的サイト生成。
     - [`dependencies.md`](docs/development/dependencies.md)：依存パッケージの更新手順と、依存先の実装に合わせた箇所。
-- `.reference/`：英語版とその関連リポジトリなど、参照用の資料。編集禁止。[`.gitignore`](.gitignore)の対象で、内容は環境によって異なる。検索ツールに除外されないよう、パスを指定して検索する。
-  - 英語版の関連リポジトリは、英語版の`package-lock.json`で参照されるバージョンになっているか確認する。
+- `.reference/`：英語版とその関連リポジトリなど、参照用の資料。必要に応じて`npm run reference`で更新し、それ以外では編集しない。[`.gitignore`](.gitignore)の対象で、内容は環境によって異なる。検索ツールに除外されないよう、パスを指定して検索する。
 
 ## 文章の書き方
 

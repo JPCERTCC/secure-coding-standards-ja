@@ -22,7 +22,7 @@ npmのパッケージとNode.jsを更新するときの手順と、依存に関�
 
 ### Node.js
 
-- [`devcontainer.json`](../../.devcontainer/devcontainer.json)のイメージと[`.nvmrc`](../../.nvmrc)のバージョンを揃えて更新し、「npmのパッケージ」の手順で確かめる。
+- [`devcontainer.json`](../../.devcontainer/devcontainer.json)のイメージ、[`.nvmrc`](../../.nvmrc)のバージョン、[`package.json`](../../package.json)の`@types/node`のバージョンを揃えて更新し、「npmのパッケージ」の手順で確かめる。
 - npmはNode.jsに同梱されたものを使うため、メジャーバージョンを上げるとnpmの挙動も変わることがある。同梱されるnpmのバージョンを確かめる。
 
 ## `DEPENDS(...)`

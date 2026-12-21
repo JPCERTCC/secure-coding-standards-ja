@@ -1,0 +1,27 @@
+// scripts/のTypeScriptを、型検査と型情報を使うESLintのルールの対象にする。
+// Node.jsが型を取り除いて直接実行するため、使えない構文（enumなど）や、
+// 型検査は通っても実行時に解決できないimport（拡張子のない相対パス、import属性のないJSONなど）を型検査で禁じる。
+// modules/やnuxt.config.tsに影響がないよう、Nuxtのtsconfigとは分けている。
+//
+// DEPENDS(nuxt): .nuxt/tsconfig.node.jsonを継承する。
+// - Nuxtはtypesを空にし、Node.jsの型を.nuxt/nuxt.node.d.ts経由で読ませているが、
+//   includeを置き換えると読まれなくなるため、typesで指定する。
+// - tsBuildInfoFileを継承すると.nuxt/tsconfig.node.jsonと同じファイルを交互に上書きするため、分ける。
+// - Nuxtはバンドラー向けにmoduleをpreserve、moduleResolutionをBundlerにしているため、Node.jsの解決に合わせて上書きする。
+//   相対パスは.tsのまま書いて実行するため、継承しているallowImportingTsExtensionsも明示する。
+{
+  "extends": "../.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "erasableSyntaxOnly": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ],
+    "tsBuildInfoFile": "../.nuxt/cache/typecheck/tsconfig.scripts.tsbuildinfo"
+  },
+  "include": [
+    "./**/*"
+  ]
+}

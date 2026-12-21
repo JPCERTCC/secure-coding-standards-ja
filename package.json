@@ -10,7 +10,8 @@
     "preview": "serve .output/public",
     "test": "vitest run",
     "lint": "nuxt typecheck && eslint . && mdclint *.md \"{.github,docs}/**/*.md\"",
-    "lint:fix": "nuxt prepare && eslint --fix . && mdclint --fix *.md \"{.github,docs}/**/*.md\" && nuxt typecheck"
+    "lint:fix": "nuxt prepare && eslint --fix . && mdclint --fix *.md \"{.github,docs}/**/*.md\" && nuxt typecheck",
+    "reference": "node scripts/reference.ts"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/test-utils": "^4.5.0",
+    "@types/node": "^26.6.12",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.17.0",
     "eslint-plugin-format": "^2.0.1",
