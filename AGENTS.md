@@ -10,6 +10,7 @@
 
 - [`README.md`](README.md)：概要、開発環境、リポジトリ構成、ライセンス。
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)：IssueとPull Requestの作成方法。
+- [`SECURITY.md`](SECURITY.md)：脆弱性報告の対象と方法。
 - `docs/`：リポジトリのドキュメント。
   - [`glossary.md`](docs/glossary.md)：プロジェクト全体で使う用語集。
   - `translation/`：翻訳の指針。`content/`のMarkdownであるガイドラインを編集するとき。
@@ -28,6 +29,7 @@
 
 - 常体（だ・である調）の日本語で書く。
   - 例外：ガイドラインには敬体にする箇所と英語のまま残す箇所がある。[`format.md`](docs/translation/format.md)を参照。
+  - 例外：GitHubのウェブUIで特別に表示される[`README.md`](README.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)、[`SECURITY.md`](SECURITY.md)、`.github/`のテンプレートは敬体にする。[`SECURITY.md`](SECURITY.md)は英語を併記する。コード内のコメントと`.github/workflows/`は常体にする。
 - Markdownから内部ファイルへの参照は、コード記法でファイル名を表示し、相対パスの内部リンクにする。
   - 例外：`content/`と`.github/`のMarkdownからの参照、[`README.md`](README.md)のライセンスのリンク。
   - 同じファイルへの参照が続いても毎回リンクにする。
