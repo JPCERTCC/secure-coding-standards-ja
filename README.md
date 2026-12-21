@@ -14,11 +14,11 @@ Markdownの解釈やファイルの配置をそろえるため、英語版と同
 Dev Containerを利用できます。
 
 ```bash
-# .nvmrcに従ってNode.jsのバージョンを切り替え
+# .nvmrcに従ってNode.jsのバージョンを切り替え（Dev Containerなら不要）
 nvm use
 
-# 依存関係のインストール
-npm install
+# 依存パッケージのインストール（Dev Containerなら不要）
+npm ci
 
 # 型検査とリントの実行
 npm run lint
