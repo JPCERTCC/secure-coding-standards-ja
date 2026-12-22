@@ -32,8 +32,8 @@ npm run test
 # 開発サーバーの起動（http://localhost:3000）
 npm run dev
 
-# 本番SSG（NUXT_SITE_URLが必須。docs/development/build.mdを参照）
-NUXT_SITE_URL=http://localhost:3000 npm run generate
+# 本番SSG
+npm run generate
 
 # SSGのプレビュー（http://localhost:3000）
 npm run preview

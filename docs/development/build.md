@@ -2,14 +2,19 @@
 
 コマンドと開発環境は[`README.md`](../../README.md)を参照。
 
-## ローカルでのSSG
+## 環境の違い
 
-`@nuxtjs/sitemap`は`/sitemap.xml`の生成に`site.url`を必須とし、`NUXT_SITE_URL`がないとビルドを止める。GitHub Actionsでは[`deploy.yml`](../../.github/workflows/deploy.yml)が渡す。
+サードパーティライセンス（`_nuxt/third-party-licenses.txt`）は`npm run dev`では存在せず、フッターのリンクが404になる。
 
-- `NUXT_SITE_URL=http://localhost:3000`は出力を確認するためだけの値で、nuxt-site-configが警告する。
-- URLは`NUXT_SITE_URL`だけで渡す。[`nuxt.config.ts`](../../nuxt.config.ts)が読まないため、`NUXT_PUBLIC_SITE_URL`は使わない。nuxt-site-configとDocusは読むため、両方を違う値で渡すと、モジュールによって使われるURLが食い違う。
-- ルートで配信する前提になり、サブパス配信の挙動は再現しない。faviconや`og:url`、alternate、`llms.txt`などサブパスに関わる変更は、[`deploy.yml`](../../.github/workflows/deploy.yml)と同じ環境変数を渡して確かめる。`NUXT_APP_BASE_URL`は`/<リポジトリ名>/`、`NUXT_SITE_URL`は`https://<オーナー>.github.io`になる。サブパスのため`robots.txt`は出力されない。
-- faviconはJPCERT/CCのアイコンのためリポジトリに置かず、[`deploy.yml`](../../.github/workflows/deploy.yml)がリポジトリ変数`FAVICON_URL`を環境変数で渡し、そのURLをHTMLに埋め込む。`FAVICON_URL`がなければ`public/favicon.ico`を指すため、ローカル実行では任意の画像を置いて動作確認できる。
+独自コンポーネントの警告は、本番のクライアントには出さない。[`warning.ts`](../../app/utils/warning.ts)を参照。
+
+`NUXT_APP_BASE_URL`は、GitHub PagesのProject Siteがリポジトリ名のサブパスで配信されるため、[`deploy.yml`](../../.github/workflows/deploy.yml)で設定する。`npm run preview`がサブパス配信できないため、プレビュー用のビルドでは設定しない。`robots.txt`の有無、favicon、`og:url`、alternate、`llms.txt`、画像のURLなどが異なるため、これらに関わる変更は、`NUXT_APP_BASE_URL`を設定して`npm run generate`を実行し、プレビュー以外の手段で確かめる。
+
+`NUXT_SITE_URL`は、[`deploy.yml`](../../.github/workflows/deploy.yml)で設定する。`@nuxtjs/sitemap`が`site.url`を必須としているため、ローカルで未設定なら[`nuxt.config.ts`](../../nuxt.config.ts)で補う。nuxt-site-configが`localhost`に警告を出すが、ローカルなら問題ない。
+
+`NUXT_PUBLIC_SITE_URL`は、nuxt-site-configとDocusには反映されるが、[`nuxt.config.ts`](../../nuxt.config.ts)には反映されないため、設定しない。
+
+faviconはJPCERT/CCのアイコンのためリポジトリに置かず、リポジトリ変数`FAVICON_URL`で指定する。[`deploy.yml`](../../.github/workflows/deploy.yml)で環境変数に反映し、[`nuxt.config.ts`](../../nuxt.config.ts)でHTMLに埋め込む。ローカルでは`public/favicon.ico`でも動作確認できる。
 
 ## ページの発見
 
@@ -30,11 +35,6 @@ Docusはprerenderを`crawlLinks: true`で動かすため、出力されるのは
 - 出力されたHTMLの数が`content/`のMarkdownの数と釣り合っているか。`find .output/public -name "*.html" | wc -l`と`find content -name "*.md" | wc -l`を比べる。`200.html`と`404.html`の2件だけ多くなる。
 - 個別のページが出力されているか。trailingSlashを`append`にしているため、`foo.html`ではなく`foo/index.html`として出力される。
 - `/sitemap.xml`のURLと出力されたHTMLのパスを比べ、`200.html`と`404.html`以外に差分がないか確認する。
-
-## 開発サーバーとの差異
-
-- サードパーティライセンス（`_nuxt/third-party-licenses.txt`）は[`third-party-licenses.ts`](../../modules/third-party-licenses.ts)がクライアント向けのビルド時に生成するため、`npm run dev`では存在せず、フッターのリンクが404になる。
-- 入力の誤りを知らせるコンソール警告は、本番のクライアントには出さない。判定は[`warning.ts`](../../app/utils/warning.ts)の`shouldWarn`で行う。
 
 ## 自動生成されるファイル
 

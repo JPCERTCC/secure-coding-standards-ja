@@ -44,4 +44,4 @@
 - ファイルを編集したら`npm run lint:fix`を実行する。
 - 実装を変えたら`npm run test`も実行する。
 - ウェブサイトの構造に関わる変更は、ビルドが成功しても出力が欠けることがあるため、[`build.md`](docs/development/build.md)の確認手順に従う。
-- SSGの時間がかかるが、最終的な出力の確認には`NUXT_SITE_URL=http://localhost:3000 npm run generate`の結果を使う。サブパス配信に関わる変更は、[`build.md`](docs/development/build.md)のとおり[`deploy.yml`](.github/workflows/deploy.yml)と同じ環境変数で確かめる。
+- SSGの時間がかかるが、最終的な出力の確認には`npm run generate`の結果を使う。サブパス配信に関わる変更は、[`build.md`](docs/development/build.md)のとおり`NUXT_APP_BASE_URL`を設定して確かめる。

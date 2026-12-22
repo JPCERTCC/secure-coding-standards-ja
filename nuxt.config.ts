@@ -3,7 +3,9 @@ import { joinURL, withoutTrailingSlash } from 'ufo'
 // 設定に使うため、Nuxtのランタイム設定ではなく環境変数を直接読む。
 // deploy.ymlがnpm run generateに渡す。
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
-const siteURL = process.env.NUXT_SITE_URL
+// site.urlがないと@nuxtjs/sitemapにビルドを止められるため、ローカルでは環境変数なしでも生成できるよう値を補う。
+// GitHub Actionsでは補わず、設定されていない場合に気づけるようにする。
+const siteURL = process.env.NUXT_SITE_URL || (process.env.GITHUB_ACTIONS ? undefined : 'http://localhost:3000')
 const isSubpath = baseURL !== '/'
 const faviconURL = process.env.FAVICON_URL
 
