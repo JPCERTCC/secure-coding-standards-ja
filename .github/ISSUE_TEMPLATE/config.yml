@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: JPCERT/CCへのお問い合わせ
+    url: https://www.jpcert.or.jp/reference.html
+    about: 日本語版の利用など、その他のお問い合わせ。

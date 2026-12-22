@@ -1,17 +1,17 @@
 # [SEI CERTコーディングスタンダード](https://jpcertcc.github.io/secure-coding-standards-ja/)
 
-[SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)の日本語版。Nuxt ContentとDocusを用いてGitHub Pagesで公開される。
+[SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)の日本語版です。Nuxt ContentとDocusを用いてGitHub Pagesで公開されます。
 
-Markdownの解釈やファイルの配置をそろえるため、英語版と同じくNuxt Contentを用いている。ただし、Docusの採用とカスタマイズは日本語版で独自に行っている。
+Markdownの解釈やファイルの配置をそろえるため、英語版と同じくNuxt Contentを用いています。ただし、Docusの採用とカスタマイズは日本語版で独自に行っています。
 
 > [!NOTE]
-> 英語版が2026年4月にConfluence WikiからGitHub Pagesへ移行したため、日本語版も2026年12月に[JPCERT/CCのウェブサイト](https://www.jpcert.or.jp/)から移行した。
-> このとき、英語版と日本語版の本文は、それぞれHTMLからMarkdownに変換された。
-> Confluence Wikiの編集履歴を閲覧できなくなったため、移行前の英語版が翻訳元であるページはリンクなしで「古い翻訳」と表示される。
+> 英語版が2026年4月にConfluence WikiからGitHub Pagesへ移行したため、日本語版も2026年12月に[JPCERT/CCのウェブサイト](https://www.jpcert.or.jp/)から移行しました。
+> このとき、英語版と日本語版の本文は、それぞれHTMLからMarkdownに変換されました。
+> Confluence Wikiの編集履歴を閲覧できなくなったため、移行前の英語版が翻訳元であるページはリンクなしで「古い翻訳」と表示されます。
 
 ## 開発環境
 
-Dev Containerを利用できる。
+Dev Containerを利用できます。
 
 ```bash
 # .nvmrcに従ってNode.jsのバージョンを切り替え
@@ -41,11 +41,11 @@ npm run preview
 
 ### `.reference/`
 
-`.reference/`には、翻訳や開発で参照するリポジトリや資料を置く。Gitの管理対象とビルドには含まれず、必須ではない。
+`.reference/`には、翻訳や開発で参照するリポジトリや資料を配置できます。Gitの管理対象とビルドには含まれず、必須ではありません。
 
-英語版のリポジトリ[secure-coding-standards](https://github.com/cmu-sei/secure-coding-standards)をクローンしておくと、翻訳更新時に[`structure.md`](docs/translation/structure.md)の手順で差分を確認できる。
+英語版のリポジトリ[secure-coding-standards](https://github.com/cmu-sei/secure-coding-standards)をクローンしておくと、翻訳更新時に[`structure.md`](docs/translation/structure.md)の手順で差分を確認できます。
 
-また、英語版は、Docusではなく、SEIのUIコンポーネント[sei-design-system](https://github.com/cmu-sei/sei-design-system)とNuxtレイヤー[sds-documentation-site](https://github.com/cmu-sei/sds-documentation-site)を使っている。あわせてクローンしておくと、ウェブサイト開発の参考になる。
+また、英語版は、Docusではなく、SEIのUIコンポーネント[sei-design-system](https://github.com/cmu-sei/sei-design-system)とNuxtレイヤー[sds-documentation-site](https://github.com/cmu-sei/sds-documentation-site)を使っています。あわせてクローンしておくと、ウェブサイト開発の参考になります。
 
 ```bash
 # 差分確認のため履歴は取得するが、ファイルの中身は必要になるまで取得しない。
@@ -80,11 +80,11 @@ done
 
 ## コントリビューションガイド
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md)を参照。
+[`CONTRIBUTING.md`](CONTRIBUTING.md)と[`SECURITY.md`](SECURITY.md)を参照してください。
 
 ## ライセンス
 
-個別に記載がない限り、配置に応じて以下のリンク先のライセンスに従って利用できる。
+個別に記載がない限り、配置に応じて以下のリンク先のライセンスに従って利用できます。
 
 - `content/1.sei-cert-c-coding-standard/`・`public/images/c/`：[翻訳について](content/1.sei-cert-c-coding-standard/0.front-matter/0.copyright.md)
 - `content/2.sei-cert-oracle-coding-standard-for-java/`・`public/images/java/`：[翻訳について](content/2.sei-cert-oracle-coding-standard-for-java/0.front-matter/0.copyright.md)
