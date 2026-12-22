@@ -1,7 +1,19 @@
 {
   "name": "secure-coding-standards-ja",
+  // Node.jsのバージョンは.nvmrcと揃える。docs/development/dependencies.mdを参照。
   "image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
   "forwardPorts": [
     3000
-  ]
+  ],
+  // ESLint拡張機能が.nuxt/に依存するため、VS Codeの接続前に実行する。
+  "updateContentCommand": "npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        // イメージにも含まれるが、必須なため明示しておく。
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
 }

@@ -54,10 +54,10 @@ jobs:
       - run: npm run generate
         env:
           # GitHub PagesのProject Siteはサブパスで配信されるため、リポジトリ名を設定する。
-          # /<repository-name>/
+          # /<リポジトリ名>/
           NUXT_APP_BASE_URL: ${{ steps.pages.outputs.base_path }}/
           # og:image、JSON-LD、sitemap.xmlでサブパスが二重にならないよう、オリジンだけを渡す。
-          # https://<user-name>.github.io
+          # https://<オーナー名>.github.io
           NUXT_SITE_URL: ${{ steps.pages.outputs.origin }}
           # フォークが意図せず検索結果に出ないよう、リポジトリ変数が未設定ならfalseにする。
           NUXT_SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE == 'true' }}

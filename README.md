@@ -14,11 +14,11 @@ Markdownの解釈やファイルの配置をそろえるため、英語版と同
 Dev Containerを利用できます。
 
 ```bash
-# .nvmrcに従ってNode.jsのバージョンを切り替え
+# .nvmrcに従ってNode.jsのバージョンを切り替え（Dev Containerなら不要）
 nvm use
 
-# 依存関係のインストール
-npm install
+# 依存パッケージのインストール（Dev Containerなら不要）
+npm ci
 
 # 型検査とリントの実行
 npm run lint
@@ -32,8 +32,8 @@ npm run test
 # 開発サーバーの起動（http://localhost:3000）
 npm run dev
 
-# 本番SSG（NUXT_SITE_URLが必須。docs/development/build.mdを参照）
-NUXT_SITE_URL=http://localhost:3000 npm run generate
+# 本番SSG
+npm run generate
 
 # SSGのプレビュー（http://localhost:3000）
 npm run preview
@@ -48,10 +48,8 @@ npm run preview
 また、英語版は、Docusではなく、SEIのUIコンポーネント[sei-design-system](https://github.com/cmu-sei/sei-design-system)とNuxtレイヤー[sds-documentation-site](https://github.com/cmu-sei/sds-documentation-site)を使っています。あわせてクローンしておくと、ウェブサイト開発の参考になります。
 
 ```bash
-# 差分確認のため履歴は取得するが、ファイルの中身は必要になるまで取得しない。
-for repo in secure-coding-standards sds-documentation-site sei-design-system; do
-  git clone --filter=blob:none "https://github.com/cmu-sei/$repo.git" ".reference/$repo"
-done
+# 英語版をクローンか更新し、関連リポジトリを英語版のpackage-lock.jsonが参照するバージョンに合わせる。
+npm run reference
 ```
 
 ## 翻訳対象
@@ -76,6 +74,7 @@ done
 - `docs/`：リポジトリのドキュメント（ウェブサイトには反映されない）
 - `modules/`：ローカルのNuxtモジュール
 - `public/`：本文とともに公開する画像
+- `scripts/`：開発用のスクリプト
 - `test/`：テスト
 
 ## コントリビューションガイド
